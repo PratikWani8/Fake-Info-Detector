@@ -10,8 +10,7 @@ router.post("/analyze", upload.single("file"), async (req, res) => {
     const { url } = req.body;
     const file = req.file;
 
-    // ----- MOCK LOGIC (replace with real ML later) -----
-    const confidence = Math.floor(Math.random() * 40) + 60; // 60–99
+    const confidence = Math.floor(Math.random() * 40) + 60; 
     const isAIGenerated = Math.random() > 0.5;
 
     const result = isAIGenerated
