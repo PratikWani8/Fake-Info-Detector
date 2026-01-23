@@ -18,17 +18,14 @@ router.post("/analyze", upload.single("file"), async (req, res) => {
       });
     }
 
-    // ---------- API KEY CHECK ----------
     const apiKey = process.env.NEWSDATA_API_KEY;
     if (!apiKey) {
       throw new Error("NewsData API key not configured");
     }
 
-    // ---------- QUERY EXTRACTION ----------
     let query = text || url || file?.originalname || "news";
-    query = query.slice(0, 200); // prevent long queries
+    query = query.slice(0, 200); 
 
-    // ---------- CALL NEWSDATA API ----------
     let articles = [];
     try {
       const response = await axios.get("https://newsdata.io/api/1/news", {
@@ -52,10 +49,8 @@ router.post("/analyze", upload.single("file"), async (req, res) => {
         "NewsData API failed:",
         apiErr.response?.data || apiErr.message
       );
-      // ⛔ DO NOT THROW — fallback instead
     }
 
-    // ---------- CREDIBILITY LOGIC ----------
     let fakeProbability = 0.75;
     let result = "News is likely misleading / fake";
     let explanation = "No strong confirmation from trusted sources.";
@@ -66,7 +61,6 @@ router.post("/analyze", upload.single("file"), async (req, res) => {
       explanation = `Found ${articles.length} related articles from known news sources.`;
     }
 
-    // ---------- INPUT META ----------
     let inputType = "text";
     let inputValue = text?.slice(0, 200);
 
@@ -78,7 +72,6 @@ router.post("/analyze", upload.single("file"), async (req, res) => {
       inputValue = url;
     }
 
-    // ---------- SAVE LOG ----------
     await AnalysisLog.create({
       type: "news",
       inputType,
@@ -91,7 +84,6 @@ router.post("/analyze", upload.single("file"), async (req, res) => {
       }
     });
 
-    // ---------- RESPONSE ----------
     res.json({
       success: true,
       type: "news",
@@ -104,7 +96,6 @@ router.post("/analyze", upload.single("file"), async (req, res) => {
   } catch (err) {
     console.error("News analysis fatal error:", err.message);
 
-    // ❗ ALWAYS return controlled response
     res.status(500).json({
       success: false,
       message: err.message || "News analysis failed"

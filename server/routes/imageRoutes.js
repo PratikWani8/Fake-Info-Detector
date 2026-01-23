@@ -5,7 +5,6 @@ import { AnalysisLog } from "../models/AnalysisLog.js";
 const router = express.Router();
 const upload = multer({ storage: multer.memoryStorage() });
 
-// POST /api/image/analyze
 router.post("/analyze", upload.single("file"), async (req, res) => {
   try {
     const { url } = req.body;
@@ -22,7 +21,6 @@ router.post("/analyze", upload.single("file"), async (req, res) => {
     const explanation = isAIGenerated
       ? "Detected patterns similar to AI-generated images. (Mock response)"
       : "No strong indicators of AI generation detected. (Mock response)";
-    // ---------------------------------------------------
 
     await AnalysisLog.create({
       type: "image",
