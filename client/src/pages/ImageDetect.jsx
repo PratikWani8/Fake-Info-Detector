@@ -155,7 +155,7 @@ const ImageDetect = () => {
               </p>
             )}
           </div>
-
+          
           <AnimatePresence>
             {result && (
               <motion.div
